@@ -497,14 +497,21 @@ def snapshot(path: Path) -> Snapshot:
     check_directories(path.parent)
     initial = signature(safe_stat(path))
     with path.open("rb") as stream:
-        if signature(os.fstat(stream.fileno())) != initial:
+        opened = signature(os.fstat(stream.fileno()))
+        # On Windows, path stat and descriptor stat can disagree on ctime.
+        # Compare ctime only within the same API (CPython issue #157671).
+        if initial != opened and not (
+            sys.platform == "win32" and initial[:-1] == opened[:-1]
+        ):
             raise InitializationError(f"{path}: input changed during reading.")
         data = stream.read(SIZE_LIMIT + 1)
+        if signature(os.fstat(stream.fileno())) != opened:
+            raise InitializationError(f"{path}: input changed during reading.")
     if len(data) > SIZE_LIMIT:
         raise InitializationError(f"{path}: file exceeds the 1 MiB input limit.")
     if signature(safe_stat(path)) != initial:
         raise InitializationError(f"{path}: input changed during reading.")
-    return Snapshot(data, initial)
+    return Snapshot(data, opened)
 
 
 def build_plan(root: Path, identity: Identity) -> dict[str, Change]:
