@@ -5,6 +5,8 @@
 [![CI](https://github.com/yaleksandr89/python-project-skeleton/actions/workflows/ci.yml/badge.svg)](https://github.com/yaleksandr89/python-project-skeleton/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square)](../../../LICENSE)
 
+![Python project template cover](../../assets/python-project-skeleton-readme-cover.png)
+
 ## Choose a language
 
 | Русский | English | Español | 中文 | Français | Deutsch |
