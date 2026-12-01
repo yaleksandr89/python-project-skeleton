@@ -217,7 +217,8 @@ def test_edited_readmes_preserve_current_content(project: Path, eol: bytes) -> N
     cover.write_bytes(b"synthetic cover bytes")
     originals = {}
     for path in READMES:
-        relative = COVER.as_posix() if path.parent == Path(".") else f"../../../{COVER}"
+        prefix = "" if path.parent == Path(".") else "../../../"
+        relative = f"{prefix}{COVER.as_posix()}"
         custom = (
             (
                 "# A maintained heading  \n\n"
