@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-project-skeleton"
+version = "0.1.0"
+description = "Starter template for standalone Python projects."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yaleksandr89/python-project-skeleton"
+Repository = "https://github.com/yaleksandr89/python-project-skeleton"
+Documentation = "https://github.com/yaleksandr89/python-project-skeleton/blob/master/docs/langs/ru/getting-started.md"
+Issues = "https://github.com/yaleksandr89/python-project-skeleton/issues"
+Discussions = "https://github.com/yaleksandr89/python-project-skeleton/discussions"
+Security = "https://github.com/yaleksandr89/python-project-skeleton/security/policy"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
